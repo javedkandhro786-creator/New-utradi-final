@@ -1,0 +1,115 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utradi Trader</title>
+  <meta name="description" content="Utradi Trader — simple manual signal scanner with 5s/30s/1m/2m/5m timeframes." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="logo.svg" alt="Utradi Trader Logo" />
+        <div class="titles">
+          <h1>UTRADI TRADER</h1>
+          <p class="byline">Developed by Javed Ahmed</p>
+        </div>
+      </div>
+      <div class="tools">
+        <button id="themeToggle" class="ghost">Theme</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel controls" aria-label="controls">
+        <div class="row">
+          <label>Platform
+            <select id="platform">
+              <option value="quotex" selected>Quotex</option>
+              <option value="pocket">Pocket Option</option>
+              <option value="olymp">Olymp Trade</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Currency Pair
+            <input id="pairSearch" placeholder="Search pair (e.g., EUR/USD)" />
+          </label>
+          <div class="pair-list" id="pairList"></div>
+        </div>
+
+        <div class="row two">
+          <label>Timeframe
+            <select id="tf">
+              <option value="5000" selected>5s</option>
+              <option value="30000">30s</option>
+              <option value="60000">1m</option>
+              <option value="120000">2m</option>
+              <option value="300000">5m</option>
+            </select>
+          </label>
+          <label>Mode
+            <select id="engineMode">
+              <option value="demo" selected>Demo (offline)</option>
+              <option value="custom">Custom API (plug-in)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="start" class="primary">Start</button>
+          <button id="scan" class="accent" disabled>Get Signal</button>
+        </div>
+
+        <div class="legend">
+          <span class="chip buy">BUY ↑</span>
+          <span class="chip sell">SELL ↓</span>
+          <span class="chip wait">WAIT</span>
+        </div>
+      </section>
+
+      <section class="panel signal" aria-label="signal">
+        <div class="market-row">
+          <div id="marketStatus" class="market safe">Market: Good</div>
+          <div class="status-dots">
+            <span class="dot green"></span>
+            <span class="dot yellow"></span>
+            <span class="dot red"></span>
+          </div>
+        </div>
+
+        <div class="candle-rows">
+          <div class="cbox">
+            <h3>Current Candle</h3>
+            <div id="currentBox" class="box neutral">—</div>
+          </div>
+          <div class="cbox">
+            <h3>Next Candle</h3>
+            <div id="nextBox" class="box neutral">—</div>
+          </div>
+          <div class="cbox">
+            <h3>Signal for Trade</h3>
+            <div id="signalBox" class="box callout">Press "Get Signal"</div>
+          </div>
+        </div>
+
+        <div id="remark" class="remark">Select pair & timeframe → Start → Get Signal.</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Utradi Trader • Developed by Javed Ahmed</span>
+      <span>Theme: <strong id="themeName">Dark</strong></span>
+    </footer>
+  </div>
+
+  <script src="pairs.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

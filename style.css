@@ -1,0 +1,52 @@
+
+:root{
+  --bg:#060d1c; --bg2:#0d213e; --panel:rgba(255,255,255,.06);
+  --text:#e6eef8; --muted:#9db0ca; --accent:#3cc9ff;
+  --buy:#12c48b; --sell:#ff4b4b; --wait:#f5b942; --outline:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wallpaper{position:fixed;inset:0;background:radial-gradient(1200px 600px at 20% 0%,#0b2a4a33,transparent), radial-gradient(800px 400px at 80% 100%,#12427033,transparent), linear-gradient(135deg,var(--bg),var(--bg2));z-index:-1}
+.app{min-height:100svh;display:flex;flex-direction:column}
+.header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--outline);backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px}
+.titles h1{margin:0;font-size:1.1rem;letter-spacing:.1em}
+.byline{margin:2px 0 0 0;color:var(--muted);font-size:.85rem}
+.tools .ghost{background:transparent;border:1px solid var(--outline);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;padding:18px;flex:1}
+.panel{background:var(--panel);border:1px solid var(--outline);border-radius:14px;padding:16px}
+.controls label{display:block;font-size:.9rem;margin:8px 0}
+.controls select,.controls input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--outline);background:#0e1a31;color:var(--text)}
+.pair-list{max-height:200px;overflow:auto;border:1px solid var(--outline);border-radius:10px;padding:6px;background:#0e1a31;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pair-list button{padding:6px 8px;border:1px solid var(--outline);background:#0e1a31;color:var(--text);border-radius:8px;cursor:pointer;font-size:.9rem}
+.pair-list button.active{outline:2px solid var(--accent)}
+.row{margin:10px 0} .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:10px;margin-top:8px}
+.primary{background:#1e3a8a;color:white;border:none;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700}
+.accent{background:linear-gradient(90deg,var(--accent),#67e8f9);color:#001b2a;border:none;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:800}
+.legend{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--outline);background:#0e1a31;font-weight:700}
+.buy{color:var(--buy)} .sell{color:var(--sell)} .wait{color:var(--wait)}
+.signal .market{display:inline-block;padding:8px 12px;border-radius:10px;margin-bottom:10px;font-weight:700}
+.signal .market.safe{background:rgba(18,196,139,.12);color:var(--buy)}
+.signal .market.fair{background:rgba(245,185,66,.12);color:var(--wait)}
+.signal .market.bad{background:rgba(255,75,75,.12);color:var(--sell)}
+.market-row{display:flex;justify-content:space-between;align-items:center}
+.status-dots{display:flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;;opacity:.35}
+.dot.green{background:var(--buy)} .dot.yellow{background:var(--wait)} .dot.red{background:var(--sell)}
+.candle-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cbox h3{margin:6px 0 8px 0;font-size:.95rem;color:var(--muted)}
+.box{min-height:110px;border-radius:12px;border:1px dashed var(--outline);display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:rgba(255,255,255,.04)}
+.box.neutral{color:#9fb4d4}
+.box.buy{background:linear-gradient(90deg,#0ea5a1,#10b981);color:#03251f}
+.box.sell{background:linear-gradient(90deg,#ef4444,#dc2626);color:#2b0606}
+.box.callout{background:rgba(245,185,66,.16);color:#f5b942}
+.remark{margin-top:10px;color:#f5b942;font-weight:800}
+.footer{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:var(--muted);border-top:1px solid var(--outline)}
+/* Light mode */
+.light .wallpaper{filter:brightness(1.25)}
+.light body{color:#0b1a2f}
+.light .controls select, .light .controls input{background:#fff;color:#0b1a2f}
+.light .panel{background:rgba(255,255,255,.6)}
+@media (max-width: 960px){ .grid{grid-template-columns:1fr} }
